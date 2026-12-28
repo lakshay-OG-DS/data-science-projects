@@ -24,17 +24,15 @@ st.markdown(
 # Load model & feature list using joblib (.pkl files)
 @st.cache_resource
 def load_artifacts():
-  model = joblib.load("genshin_model.pkl")
-  feature_columns = joblib.load("genshin_model_features.pkl")
-  return model, feature_columns
+  artifact = joblib.load("impact.pkl")
+  return artifact["model"], artifact["features"]
 
 
 try:
   model, feature_columns = load_artifacts()
 except Exception as e:
   st.error(
-      "Could not load model files (`genshin_model.pkl` or"
-      " `genshin_model_features.pkl`). Make sure you ran `genshin.py` first!"
+      "Could not load `impact.pkl`. Make sure it is in this project folder."
   )
   st.stop()
 
